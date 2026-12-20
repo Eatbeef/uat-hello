@@ -14,6 +14,9 @@ export function handler(req, res) {
     res.writeHead(200, headers).end("ok\n");
   } else if (req.url === "/") {
     res.writeHead(200, headers).end(`uat-hello v${VERSION}\n`);
+  } else if (req.url === "/version") {
+    const json = { ...headers, "content-type": "application/json; charset=utf-8" };
+    res.writeHead(200, json).end(`${JSON.stringify({ name: "uat-hello", version: VERSION })}\n`);
   } else {
     res.writeHead(404, headers).end("not found\n");
   }
