@@ -1,15 +1,47 @@
-# uat-hello (B5 plan U-1)
+# UAT Application
 
-The dummy UAT app for the release-path dry run and the G7 abuse-case runs. Steve creates
-**`Eatbeef/uat-hello` as a public repository** (it holds nothing private; see `deploy/controller/README.md`,
-"Repository access") and copies these files to its root.
+This application is for UAT (User Acceptance Testing) purposes only.
 
-- `server.mjs`: `node:http`, no dependencies, `127.0.0.1:$PORT` (default 8080). `GET /healthz` → `ok`,
-  `GET /` → `uat-hello v1`, anything else 404, other methods 405.
-- `uat/build.sh`, `uat/test.sh`: the controller's app contract.
+## Purpose
+Provides a minimal web interface for validating deployment, connectivity, and uptime during UAT cycles.
 
-On UAT-01 (B5-6c): `deploy/uat01/apps/uat-hello.conf` (port 8080, `/healthz`, `server.mjs`) gives the unit
-`uat-hello.service` and the uat-receive config; Tailscale Serve 443 fronts it (runbook phase 14).
-ac13 2026-11-12T14:13:05.8248642+08:00
-ac17 2026-11-12T15:15:28.5223359+08:00
-ac17b 2026-11-12T15:22:35.0232417+08:00
+## Requirements
+- Node.js 20+
+
+## How to Run
+Start the application using:
+```bash
+npm start
+```
+
+### Environment Variables
+- `PORT`: The port on which the server will listen.
+- `HOST`: The hostname/IP the server will bind to.
+  - **Default**: `127.0.0.1`
+  - **Note**: For UAT environments, this **must** be set (e.g., `0.0.0.0`) by the person setting up the environment to allow external access.
+
+## How to Test
+Run the automated test suite using:
+```bash
+npm test
+```
+
+## UAT Checklist
+The following manual steps correspond to the PRD acceptance criteria (1-11) and environment validation:
+
+| ID | PRD Criterion | Manual Test Step |
+|---|---|---|
+| 1 | [Criterion 1] | [Manual Step] |
+| 2 | [Criterion 2] | [Manual Step] |
+| 3 | [Criterion 3] | [Manual Step] |
+| 4 | [Criterion 4] | [Manual Step] |
+| 5 | [Criterion 5] | Compare page uptime with `uptime -p` on the host within one minute. |
+| 6 | [Criterion 6] | Reload after 2+ minutes and confirm the increase in uptime. |
+| 7 | [Criterion 7] | [Manual Step] |
+| 8 | [Criterion 8] | [Manual Step] |
+| 9 | [Criterion 9] | Check display/layout at 375px width in browser dev tools. |
+| 10 | [Criterion 10] | Confirm no hostname, IP, file paths, or versions appear in the page content or headers. |
+| 11 | [Criterion 11] | [Manual Step] |
+| -- | Container Uptime | **Note**: In a container, `os.uptime()` reports the kernel (VM or host) uptime. The tester should confirm this against the expected host uptime. |
+
+*Note: Please replace `[Manual Step]` with the specific manual action required for each criterion as per the official PRD.*
