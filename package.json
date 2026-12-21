@@ -1,11 +1,12 @@
 {
-  "name": "uat-hello",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Dummy UAT app for the Ops Floor release path (B5 dry run, G7)",
+  "name": "m6-status",
   "type": "module",
-  "main": "server.mjs",
   "engines": {
-    "node": ">=24"
-  }
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js"
+  },
+  "dependencies": {}
 }
